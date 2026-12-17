@@ -1,122 +1,63 @@
-# Atomic CRM
+# Atomic CRM — Persian (فارسی)
 
-A full-featured CRM built with React, shadcn-admin-kit, and Supabase.
+A Persian-localized fork of [Atomic CRM](https://github.com/marmelab/atomic-crm) (Marmelab). It adds a full Persian (fa) interface, right-to-left (RTL) layout, and the Vazirmatn font to the original React + Supabase CRM.
 
-<https://github.com/user-attachments/assets/0d7554b5-49ef-41c6-bcc9-a76214fc5c99>
+## What this fork adds
 
-Atomic CRM is free and open-source. You can test it online at <https://marmelab.com/atomic-crm-demo>.
+- **Persian translation** — `src/components/atomic-crm/providers/commons/persianCrmMessages.ts` holds the Persian text for the app, in `fa-IR` style with zero-width joiners.
+- **RTL layout** — `src/components/atomic-crm/root/useLocaleDirection.ts` sets `dir="rtl"` and `lang="fa"` on `<html>` when the locale is `fa`, and back to `ltr` for `en` and `fr`.
+- **Vazirmatn font** — loaded for Persian through CSS.
+- **Locale switch** — pick Persian or English from the locale menu in the top bar.
 
-## Features
+The rest of the app is the same as upstream. To update it, merge from `marmelab/atomic-crm`.
 
-- 📇 **Organize Contacts**: Keep all your contacts in one easily accessible place.
-- ⏰ **Create Tasks & Set Reminders**: Never miss a follow-up or deadline.
-- 📝 **Take Notes**: Capture important details and insights effortlessly.
-- ✉️ **Capture Emails**: CC Atomic CRM to automatically save communications as notes.
-- 📊 **Manage Deals**: Visualize and track your sales pipeline in a Kanban board.
-- 🔄 **Import & Export Data**: Easily transfer contacts in and out of the system.
-- 🔐 **Control Access**: Log in with Google, Azure, Keycloak, and Auth0.
-- 📜 **Track Activity History**: View all interactions in aggregated activity logs.
-- 🔗 **Integrate via API**: Connect seamlessly with other systems using our API.
-- 🛠️ **Customize Everything**: Add custom fields, change the theme, and replace any component to fit your needs.
-- 📦 **Stay Up To Date**: Pull the latest component updates into your fork via the Atomic CRM shadcn registry.
+## Features (from upstream)
+
+- 📇 **Organize contacts** — keep all your contacts in one place.
+- ⏰ **Create tasks and reminders** — never miss a follow-up or deadline.
+- 📝 **Take notes** — capture details and insights.
+- ✉️ **Capture emails** — CC Atomic CRM to save messages as notes.
+- 📊 **Manage deals** — track your sales pipeline on a Kanban board.
+- 🔄 **Import and export data** — move contacts in and out easily.
+- 🔐 **Control access** — log in with Google, Azure, Keycloak, or Auth0.
+- 📜 **Track activity** — see all interactions in one log.
+- 🔗 **Integrate via API** — connect other systems.
+- 🛠️ **Customize** — add custom fields, change the theme, replace components.
 
 ## Installation
 
-To run this project locally, you will need the following tools installed on your computer:
-
-- Make
-- Node 22 LTS
-- Docker (required by Supabase)
-
-Fork the [`marmelab/atomic-crm`](https://github.com/marmelab/atomic-crm) repository to your user/organization, then clone it locally:
+You need: Make, Node 22 LTS, and Docker (for Supabase).
 
 ```sh
-git clone https://github.com/[username]/atomic-crm.git
-```
+git clone https://github.com/majidkashefy1/atomic-crm-persian.git
+cd atomic-crm-persian
 
-Install dependencies:
-
-```sh
-cd atomic-crm
 make install
-```
-
-This will install the dependencies for the frontend and the backend, including a local Supabase instance.
-
-Once your app is configured, start the app locally with the following command:
-
-```sh
 make start
 ```
 
-This will start the Vite dev server for the frontend, the local Supabase instance for the API, and a Postgres database (thanks to Docker).
+`make install` installs the frontend and backend dependencies, including a local Supabase instance. `make start` starts the Vite dev server, the local Supabase API, and Postgres.
 
-You can then access the app via [http://localhost:5173/](http://localhost:5173/). You will be prompted to create the first user.
+Open [http://localhost:5173/](http://localhost:5173/). The app asks you to create the first user.
 
-If you need debug the backend, you can access the following services:
+Debug services:
 
 - Supabase dashboard: [http://localhost:54323/](http://localhost:54323/)
 - REST API: [http://127.0.0.1:54321](http://127.0.0.1:54321)
-- Attachments storage: [http://localhost:54323/project/default/storage/buckets/attachments](http://localhost:54323/project/default/storage/buckets/attachments)
-- Inbucket email testing service: [http://localhost:54324/](http://localhost:54324/)
+- Attachments bucket: [http://localhost:54323/project/default/storage/buckets/attachments](http://localhost:54323/project/default/storage/buckets/attachments)
+- Inbucket (test email): [http://localhost:54324/](http://localhost:54324/)
+
+## Testing
+
+```sh
+make test       # unit tests
+make test-e2e   # end-to-end tests
+```
 
 ## Documentation
 
-The user and developer documentation for this project is available [in the `doc/` directory](./doc/). You can also read it online at [https://marmelab.com/atomic-crm/doc/](https://marmelab.com/atomic-crm/doc/).
+The upstream user and developer docs live in [`doc/`](./doc/) and at [marmelab.com/atomic-crm/doc](https://marmelab.com/atomic-crm/doc/).
 
-## Testing Changes
+## Credits and license
 
-This project contains unit tests and e2e. 
-Run unit test with the following command:
-
-```sh
-make test
-```
-
-Run e2e test with:
-
-```sh
-make test-e2e
-```
-
-Note: the `make test-e2e` will run the the e2e test in ui mode against a vite server with hot reload for ease of development. On the CI the e2e test will be run against the built app. If you need to run the test against the built file instead. You can run:
-
-```sh
-make start-e2e-ci # To launch the CI e2e environment (serving the built app)
-# followed by
-npx playwright test --ui
-```
-
-You can add your own unit tests powered by Jest anywhere in the `src` directory. The test files should be named `*.test.tsx` or `*.test.ts`.
-And you can also add your own e2e test. The e2e test files should be placed inside the `./e2e` folder
-
-## Shadcn Registry
-
-Atomic CRM components are published as a [shadcn registry](https://marmelab.com/atomic-crm/r/atomic-crm.json). This registry can't be used to bootstrap a new CRM app (use [Installation](#installation) for that), but it's a convenient way to keep the components you forked in sync with upstream.
-
-### For Users: Getting Updates
-
-Once you've forked and customized Atomic CRM, periodically run the following command to pull in the latest component updates:
-
-```sh
-npx shadcn add https://marmelab.com/atomic-crm/r/atomic-crm.json -o -y
-```
-
-- `-o` overwrites the files that changed upstream
-- `-y` skips the confirmation prompt (prefer this over piping `yes |` into the command)
-
-Commit your work before running this command so you can review the diff and resolve any conflict with your own customizations. See the [Getting Updates](https://marmelab.com/atomic-crm/doc/developers/getting-updates/) chapter of the documentation for details.
-
-### For Contributors: How The Registry Is Built
-
-The registry file is kept up to date automatically:
-
-- The `registry.json` file is automatically generated by the `scripts/generate-registry.mjs` script as a pre-commit hook (`make registry-gen`).
-- The `https://marmelab.com/atomic-crm/r/atomic-crm.json` file is automatically built and published by the CI/CD pipeline (`make registry-build`, `make registry-deploy`).
-
-> [!WARNING]  
-> If the `registry.json` misses some changes you made, you MUST update the `scripts/generate-registry.mjs` to include those changes.
-
-## License
-
-This project is licensed under the MIT License, courtesy of [Marmelab](https://marmelab.com). See the [LICENSE.md](./LICENSE.md) file for details.
+Original project: [marmelab/atomic-crm](https://github.com/marmelab/atomic-crm), MIT License, by [Marmelab](https://marmelab.com). Persian localization added by [Majid Kashefi](https://github.com/majidkashefy1).
